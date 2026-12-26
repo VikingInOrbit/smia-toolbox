@@ -1,0 +1,10 @@
+# Formatting and lint rules for Python. Made in the Toolbox: change them there.
+line-length = 100
+
+[lint]
+# Import order and security, on top of Ruff's own choice.
+extend-select = ["I", "S"]
+
+[lint.per-file-ignores]
+# Tests are written with assert.
+"**/tests/**" = ["S101"]

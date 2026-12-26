@@ -1,0 +1,10 @@
+# Formatting rules for C++. Made in the Toolbox: change them there.
+BasedOnStyle: LLVM
+ColumnLimit: 100
+IndentWidth: 4
+# The opening brace of a function is on its own line, other braces are not.
+BreakBeforeBraces: Linux
+# Every if, for and while has braces.
+InsertBraces: true
+AllowShortFunctionsOnASingleLine: Empty
+InsertNewlineAtEOF: true

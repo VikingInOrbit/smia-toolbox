@@ -1,0 +1,38 @@
+# Checks that the formatting rules can be used, and that the code to copy
+# follows them and passes its own tests.
+name: Test
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Python
+        run: |
+          uvx ruff@0.17.8 format --check --config python/ruff.toml python
+          uvx ruff@0.17.8 check --config python/ruff.toml python
+          if [ -n "$(find python -name 'test_*.py')" ]; then
+            uvx pytest@9 python
+          fi
+
+      - name: C and C++
+        run: |
+          for language in c cpp; do
+            uvx clang-format@23.1.8 "--style=file:$language/.clang-format" --dump-config > /dev/null
+            find "$language" -name '*.[ch]' -o -name '*.[ch]pp' | while read -r file; do
+              uvx clang-format@23.1.8 --style=file --dry-run --Werror "$file"
+            done
+          done
